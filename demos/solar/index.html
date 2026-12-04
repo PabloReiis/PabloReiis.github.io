@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calculadora ilustrativa de economia na conta de energia em reais.">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Estimativa de economia solar | Pablo Felipe</title><link rel="stylesheet" href="../../style.css">
+<style>
+.sim-box{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sim-in,.sim-out{padding:1.25rem;border:1px solid #416269;border-radius:.7rem}
+.sim-in label,.sim-in input{display:block;width:100%;margin:.5rem 0}
+.sim-in input[type=number]{font:inherit;padding:.55rem}
+.sim-in input:focus-visible{outline:3px solid #a9ecdb;outline-offset:3px}
+.sim-out{background:#18383a}.big{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+@media(max-width:680px){.sim-box{grid-template-columns:1fr}}
+</style></head><body><main class="wrap block">
+<nav aria-label="Portfólio"><a href="../../projetos/solar.html">Voltar ao portfólio</a> ·
+<a href="../../en/projetos/solar.html" lang="en">Back to portfolio</a></nav>
+<section class="sim" id="simulador">
+    <div class="wrap">
+      <h1>Estimativa de economia solar</h1>
+      <p class="lead">Informe o valor médio mensal da sua conta de luz para ver o teto da estimativa.</p>
+      <div class="sim-box">
+        <div class="sim-in">
+          <label for="conta">Conta de luz por mês (R$)</label>
+          <input id="conta" type="number" inputmode="decimal" min="50" max="100000" step="0.01" value="400" aria-describedby="conta-limites">
+          <input id="faixa" type="range" min="100" max="3000" step="50" value="400" aria-label="Atalho para contas de R$ 100 a R$ 3.000">
+          <p id="conta-limites" class="fine">Digite de R$ 50 a R$ 100.000. Use o controle deslizante como atalho para valores de R$ 100 a R$ 3.000.</p>
+          <p class="fine">Cálculo ilustrativo com redução de até 95%. Não é orçamento nem garantia: o resultado depende da avaliação técnica, do consumo, do telhado, das taxas da distribuidora e da forma de pagamento.</p>
+        </div>
+        <div class="sim-out" aria-live="polite">
+          <p>Economia mensal de até</p>
+          <div class="big" id="mes">R$ 380</div>
+          <p>ou até <strong id="ano">R$ 4.560</strong> em 12 meses</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main><script type="module" src="./main.js"></script></body></html>

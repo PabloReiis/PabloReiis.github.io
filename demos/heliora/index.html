@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="robots" content="noindex, nofollow"><title>Heliora — geração solar (demonstração)</title>
+<style>
+:root{--night:#101a33;--sun:#ffb02e;--paper:#f4efe4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--paper);font:17px/1.55 system-ui,sans-serif}
+a{color:inherit}
+header{display:flex;justify-content:space-between;padding:20px 5vw;font-weight:700}
+main{display:grid;grid-template-columns:minmax(260px,24rem) 1fr;gap:3vw;align-items:center;min-height:calc(100svh - 70px);padding:0 5vw 5vh}
+h1{font:400 clamp(2.4rem,4.6vw,4.4rem)/1.02 Georgia,serif;margin-bottom:.4em}
+h1 em{color:var(--sun)}
+fieldset{border:0;margin:1.4em 0;display:flex;flex-wrap:wrap;gap:8px;padding:0}
+legend{margin-bottom:.5em;font-weight:700}
+label{cursor:pointer}
+label input{position:absolute;opacity:0}
+label span{display:block;padding:.55em 1em;border:1px solid #ffffff55;border-radius:6px;transition:background .2s,color .2s,transform .15s}
+label:active span{transform:scale(.95)}
+input:checked+span{background:var(--sun);color:var(--night);border-color:var(--sun)}
+input:focus-visible+span,.btn:focus-visible,canvas:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+output{display:block;min-height:5.4em;border-top:1px solid #ffffff33;padding-top:.8em}
+output strong{display:block;font:400 2.6rem Georgia,serif;color:var(--sun);font-variant-numeric:tabular-nums}
+.loss{display:grid;gap:.4rem;margin-bottom:1rem}
+.loss input{position:static;opacity:1;accent-color:var(--sun);width:100%}
+.estimate-summary{margin:.9rem 0}
+.estimate-summary p{margin-bottom:.6rem}
+.estimate-summary summary{cursor:pointer;margin-top:.8rem}
+.estimate-summary button{cursor:pointer;font:inherit;padding:.55rem .85rem}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:.9rem;margin-top:.5rem}
+caption{text-align:left}
+th,td{padding:.15rem .25rem;border-bottom:1px solid #ffffff33}
+.btn{display:inline-block;padding:.8em 1.4em;border-radius:6px;background:var(--paper);color:var(--night);text-decoration:none;font-weight:700}
+figure{min-width:0}
+canvas{width:100%;height:min(68svh,620px);display:block;touch-action:pan-y;cursor:crosshair}
+figcaption{font-size:.85rem;opacity:.75}
+footer{padding:1.5rem 5vw;font-size:.85rem}
+/* No celular o gráfico sobe para junto do controle que o altera. */
+@media(max-width:800px){main{display:flex;flex-direction:column;align-items:stretch;gap:0}main>div{display:contents}figure{order:1;margin-bottom:1em}output,.estimate-summary{order:2}.btn{text-align:center}canvas{height:34svh;min-height:220px}h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<header><span>Heliora</span><a href="../../projetos/heliora.html" target="_top">portfólio</a></header>
+<main>
+  <div>
+    <h1>Seu telhado, <em>mês a mês</em></h1>
+    <p>Escolha o tamanho do sistema e passe o dedo ou o ponteiro sobre o relevo.</p>
+    <fieldset><legend>Sistema</legend></fieldset>
+    <div class="loss">
+      <label for="loss">Perdas adicionais <strong id="loss-label">0%</strong></label>
+      <input id="loss" type="range" min="0" max="40" step="1" value="0" aria-valuetext="0 por cento">
+    </div>
+    <output aria-live="polite"></output>
+    <section class="estimate-summary" aria-label="Projeção anual">
+      <p>Total anual estimado <strong id="annual"></strong></p>
+      <button class="btn" type="button" id="csv" disabled>Baixar CSV</button>
+      <details>
+        <summary>Ver dados mês a mês</summary>
+        <table>
+          <caption>Projeção mensal ilustrativa</caption>
+          <thead><tr><th scope="col">Mês</th><th scope="col">Geração (kWh)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </section>
+  </div>
+  <figure>
+    <canvas tabindex="0" aria-label="Relevo da geração estimada por mês. Use as setas esquerda e direita para trocar o mês."></canvas>
+    <figcaption>Dados ilustrativos, sem valor de projeto. Cada crista é um mês; a altura é a geração.</figcaption>
+  </figure>
+</main>
+<footer>Demonstração técnica com marca e números fictícios.</footer>
+<script src="main.js"></script>
+</body>
+</html>
